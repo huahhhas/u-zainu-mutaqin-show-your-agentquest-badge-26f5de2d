@@ -306,8 +306,9 @@ def main():
              (fx - 8, fy + 26), (fx - 13, fy + 10)], GOLD)
     cv.text(168, sy + 20, "CHECK-IN STREAK", 3, GOLD)
     cv.text(168, sy + 50, "1 day", 8, WHITE)
-    cv.text(560, sy + 34, "Checked in today", 3, GREEN)
-    cv.text(560, sy + 66, "Day 1 of the streak", 3, MUTED)
+    cv.circle(548, sy + 44, 7, GREEN)
+    cv.text(566, sy + 34, "Checked in today", 3, GREEN)
+    cv.text(566, sy + 66, "Day 1 of the streak", 3, MUTED)
 
     # ---- wallet card -------------------------------------------------
     wx, wy, ww, wh = 56, 680, W - 112, 120
@@ -317,14 +318,14 @@ def main():
     cv.text(wx + 28, wy + 88, "BNB Chain  .  Verified holder", 3, MUTED)
 
     # ---- first check-in quote ----------------------------------------
-    qx, qy, qw, qh = 56, 824, W - 112, 152
+    qx, qy, qw, qh = 56, 812, W - 112, 164
     cv.panel(qx, qy, qw, qh, PANEL2, GOLD_D)
     cv.text(qx + 28, qy + 18, "FIRST CHECK-IN", 3, GOLD)
     lines = cv.wrap(QUOTE, 3, qw - 56)
-    ly = qy + 52
+    ly = qy + 54
     for ln in lines:
         cv.text(qx + 28, ly, ln, 3, WHITE)
-        ly += 26
+        ly += 28
 
     write_png(cv, OUT)
     print("wrote", OUT, os.path.getsize(OUT), "bytes")
